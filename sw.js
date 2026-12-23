@@ -1,7 +1,7 @@
 // Coach Primus : fonctionnement hors connexion
 // Pages et icône : réseau d'abord (pour recevoir les mises à jour), copie en cache si pas de réseau.
 // Polices Google : cache d'abord.
-const CACHE = 'coach-primus-v1';
+const CACHE = 'coach-primus-v2';
 const CORE = ['./', './index.html', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

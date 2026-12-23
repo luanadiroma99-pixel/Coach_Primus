@@ -60,6 +60,7 @@ html{background:var(--bg)}
 <button data-tab="placard"><span>🏠</span>Placard</button>
 <button data-tab="courses"><span>🛒</span>Courses</button>
 <button data-tab="recettes"><span>📖</span>Recettes</button>
+<button data-tab="guide"><span>🧭</span>Guide</button>
 </div></nav>
 
 <style>
@@ -146,18 +147,93 @@ textarea.inp{padding:10px 12px;min-height:120px}
 .opt2 small{display:block;font-weight:500;color:var(--muted)}
 .sample{font-size:12px;color:var(--muted);margin:2px 2px 8px}
 </style>
+<style>
+.macro{font-size:12px;color:var(--muted);margin:-4px 0 8px}
+.mac2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 10px}
+.mac2 .card{padding:8px 12px;font-size:12px;color:var(--muted)}.mac2 b{color:var(--ink);font-size:15px}
+.ban{padding:11px 13px;margin-bottom:10px;font-size:14px;line-height:1.45;border-radius:18px}
+.ban.batch{background:light-dark(#FFF4E8,#2C2219);border:1px solid light-dark(#FFD9B5,#4A3422)}
+.ban.bilan{background:light-dark(#EEFBF5,#15291F);border:1px solid light-dark(#B7EBD4,#25503A)}
+.ban.tip{background:light-dark(#F5F0FF,#231C33);border:1px solid light-dark(#DDD0FF,#3B2F55)}
+.jour{margin-bottom:10px;padding:0}
+.jour summary{list-style:none;padding:12px 13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;min-height:50px;cursor:pointer}
+.jour summary::-webkit-details-marker{display:none}
+.jour summary small{font-weight:700;color:var(--muted);font-size:12px}
+.tl{padding:0 13px 12px}
+.tr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tt{font-size:12px;font-weight:800;color:var(--violet2);padding-top:2px}
+.tx{font-size:13px;color:var(--muted)}.tx b{color:var(--ink)}
+.cks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ck{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12px;font-weight:700;padding:0 11px;min-height:36px;color:var(--muted)}
+.ck.on{background:var(--mint);border-color:var(--mint);color:#fff}
+.wkrep{padding:10px 13px;margin-bottom:10px;font-size:13px;color:var(--muted)}.wkrep b{color:var(--ink)}
+.gsec{margin-bottom:10px;padding:0}
+.gsec summary{list-style:none;padding:13px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;min-height:50px;cursor:pointer}
+.gsec summary::-webkit-details-marker{display:none}
+.gsec summary::after{content:"›";margin-left:auto;color:var(--muted);font-size:20px;transition:transform .2s}
+.gsec[open] summary::after{transform:rotate(90deg)}
+.gb{padding:0 13px 13px;font-size:14px}
+.gb p{margin:0 0 8px;color:var(--muted)}
+.gb ul{margin:0;padding-left:18px}.gb li{margin:4px 0}
+.gt{width:100%;border-collapse:collapse;font-size:13px}
+.gt td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}.gt td:first-child{font-weight:700;width:42%}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.ph{border-radius:14px;padding:8px 9px;font-size:12px;background:var(--soft);color:var(--muted)}
+.ph b{display:block;color:var(--ink);font-size:13px}.ph.on{background:var(--violet);color:#E9DDFF}.ph.on b{color:#fff}
+.plate{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px;margin:6px 0 8px}
+.plate div{border-radius:14px;padding:10px;font-size:12px;color:#fff;font-weight:700}
+.plate .v{grid-column:1/-1;background:#10B981}.plate .p{background:#EC4899}.plate .g{background:#F59E0B}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.sw .a{color:var(--muted);text-decoration:line-through}.sw .b{font-weight:700}
+.supr{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.supr .tx{flex:1}
+.tg{width:50px;height:30px;border-radius:999px;border:0;background:light-dark(#DDD5E8,#3E3550);position:relative;flex:none}
+.tg::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.tg.on{background:var(--mint)}.tg.on::after{left:23px}
+.warn{display:inline-block;font-size:11px;font-weight:800;color:#B45309;background:light-dark(#FEF3C7,#3A2E10);border-radius:999px;padding:2px 8px;margin-left:4px}
+.flt{display:flex;gap:6px;overflow-x:auto;margin:2px 0 10px;scrollbar-width:none}
+.flt::-webkit-scrollbar{display:none}
+.rp{padding:0;margin-bottom:9px}
+.rp summary{list-style:none;padding:12px 13px;cursor:pointer;min-height:50px}
+.rp summary::-webkit-details-marker{display:none}
+.rp summary b{display:block;font-size:15px}
+.rp summary small{color:var(--muted);font-size:12px}
+.rb{padding:0 13px 13px;font-size:14px}
+.rb h5{margin:10px 0 4px;font-size:13px}
+.rb ul,.rb ol{margin:0;padding-left:20px}.rb li{margin:3px 0}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin:4px 4px 0 0;color:#fff}
+.where{font-weight:600;color:var(--muted);font-size:11px;margin-left:auto}
+.wkc.ph1{box-shadow:inset 0 -4px 0 #10B981}.wkc.ph2{box-shadow:inset 0 -4px 0 #FB923C}.wkc.ph3{box-shadow:inset 0 -4px 0 #8B5CF6}
+.tlh{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;font-size:16px}.tlh span{font-size:13px;font-weight:700;color:var(--muted)}
+.tline{position:relative;padding-left:16px;margin-bottom:10px}
+.tline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;border-radius:2px;background:light-dark(#E6DCF2,#3A3049)}
+.slot{position:relative;margin-bottom:12px}
+.slot::before{content:"";position:absolute;left:-15px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 3px var(--bg)}
+.sl{font-size:12px;font-weight:800;color:var(--violet2);margin-bottom:6px}
+.stx{font-size:13px;color:var(--muted);margin:2px 0}.stx b{color:var(--ink)}
+.slot .meal{margin-bottom:6px}
+.ck.plus{border-style:dashed;color:var(--violet2)}
+.idea{font-size:11px;font-weight:800;color:#059669;background:light-dark(#E7F8F0,#163026);border-radius:999px;padding:2px 8px}
+.p1card{background:light-dark(#EEFBF5,#15291F);border:1px solid light-dark(#B7EBD4,#25503A)}
+.step2{display:flex;align-items:center;gap:8px;margin-top:6px}.step2 b{min-width:70px;text-align:center}
+.tlx{display:grid;gap:6px;margin:8px 0}
+.tlx div{border-radius:14px;padding:9px 11px;font-size:13px;background:var(--soft)}.tlx div b{display:block}
+.tlx .on{outline:2px solid var(--violet)}
+</style>
 <div class="sheet" id="sheet"><div class="card" id="sheetBody"></div></div>
 
 <script>
 {
 const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const JOURS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const WHERE={viande:'boucher, poissonnier, marché',frais:'magasin bio pour le lait cru',legume:'marché du week-end',fruit:'marché ou Colruyt',epicerie:'Colruyt · pain chez le boulanger'};
+const INC=[['kombu','Kombucha','moins de 5 g de sucre / 100 ml'],['pickles','Pickles lactofermentés','rayon frais, non pasteurisés'],['tisanes','Tisanes','romarin, pissenlit, ortie, gingembre, thé vert'],['citrons','Citrons','eau du matin, eau pétillante'],['laitveg','Lait d\'avoine ou d\'amande','sans sucre ajouté, pour le café'],['os','Os à moelle ou carcasses','bouillon d\'os de la semaine']];
 const AISLES={viande:['Viandes & poissons','#EC4899'],frais:['Frais','#8B5CF6'],legume:['Légumes','#10B981'],fruit:['Fruits','#FB923C'],epicerie:['Épicerie','#F59E0B'],condiment:['Condiments','#94A3B8'],autre:['Autres','#64748B']};
 const I={oeuf:['Œufs','frais','pc'],ghee:['Ghee','epicerie','g'],pain:['Pain au levain de petit épeautre','epicerie','g'],kiwi:['Kiwis','fruit','pc'],
 poulet:['Blanc de poulet','viande','g'],dinde:['Escalopes de dinde','viande','g'],rotidinde:['Rôti de dinde','viande','g'],steak:['Steak haché 5 %','viande','g'],
 cabillaud:['Cabillaud','viande','g'],lieu:['Lieu noir','viande','g'],saumon:['Saumon frais','viande','g'],maquereau:['Maquereau frais','viande','g'],
 saumonfume:['Saumon fumé','viande','g'],truite:['Truite fumée','viande','g'],thon:['Thon en boîte','viande','g'],sardine:['Sardines en boîte','viande','g'],
-riz:['Riz basmati','epicerie','g',0.35,'sec'],carotte:['Carottes','legume','g'],feta:['Feta de brebis','frais','g'],huile:["Huile d'olive",'epicerie','g'],
+riz:['Riz basmati','epicerie','g',0.35,'sec'],carotte:['Carottes','legume','g'],feta:['Feta de brebis au lait cru','frais','g'],huile:["Huile d'olive",'epicerie','g'],
 yaourt:['Yaourt de soja nature','frais','g'],myrtille:['Myrtilles','fruit','g'],amande:['Amandes','epicerie','g'],patate:['Patates douces','legume','g'],
 pdt:['Pommes de terre','legume','g'],haricot:['Haricots verts','legume','g'],bouillon:["Bouillon d'os",'epicerie','bol'],sarrasin:['Farine de sarrasin','epicerie','g'],
 banane:['Bananes','fruit','pc'],frouges:['Fruits rouges','fruit','g'],avocat:['Avocats','legume','g'],concombre:['Concombre','legume','g'],mais:['Maïs','epicerie','g'],
@@ -165,72 +241,167 @@ tamari:['Tamari','condiment',''],sriracha:['Sriracha','condiment',''],pomme:['Po
 granola:['Granola sans sucre ajouté','epicerie','g'],chia:['Graines de chia','epicerie','g'],courgpoiv:['Courgettes et poivrons','legume','g'],clementine:['Clémentines','fruit','pc'],
 lentille:['Lentilles corail','epicerie','g'],coco:['Lait de coco léger','epicerie','ml'],epinard:['Épinards','legume','g'],curcuma:['Curcuma','condiment',''],
 tomcer:['Tomates cerises','legume','g'],olive:['Olives','epicerie','g'],pateslent:['Pâtes de lentilles corail','epicerie','g'],tomate:['Tomates concassées','epicerie','g'],
-pecorino:['Pecorino','frais','g'],salade:['Salade verte','legume','portion'],choco:['Chocolat noir 85 %','epicerie','carré'],citron:['Citrons','fruit','pc'],
-chevre:['Chèvre frais','frais','g'],kombucha:['Kombucha','frais','verre'],soupe:['Légumes pour soupe','legume','g'],carcourg:['Carottes et courgettes','legume','g'],poire:['Poires','fruit','pc']};
-const MK=[['B','Petit-déj','☀️'],['L','Déjeuner','🍽️'],['S','Collation','🍎'],['D','Dîner','🌙'],['N','Douceur du soir','🍫']];
-const M=(kcal,p,desc,ing,x)=>Object.assign({kcal,p,desc,ing:ing?ing.split(',').map(s=>{const[a,b]=s.split(':');return[a,+b]}):[]},x||{});
-const PANC=M(450,21,'Pancakes : 2 œufs, 40 g de farine de sarrasin, ½ banane, ghee (5 g), 80 g de fruits rouges, 100 g de yaourt soja','oeuf:2,sarrasin:40,banane:0.5,ghee:5,frouges:80,yaourt:100');
+pecorino:['Pecorino au lait cru','frais','g'],salade:['Salade verte','legume','portion'],choco:['Chocolat noir 85 %','epicerie','carré'],citron:['Citrons','fruit','pc'],
+chevre:['Chèvre frais','frais','g'],kombucha:['Kombucha peu sucré','frais','verre'],soupe:['Légumes pour soupe','legume','g'],carcourg:['Carottes et courgettes','legume','g'],poire:['Poires','fruit','pc'],kefir:['Kéfir « I love kefir » (100 g)','frais','pc']};
+const MK=[['B','Petit-déj','☀️'],['L','Déjeuner','🍽️'],['S','Collation','🍎'],['D','Dîner','🌙']];
+const M=(kcal,p,g,l,desc,ing,x)=>Object.assign({kcal,p,g,l,desc,ing:ing?ing.split(',').map(s=>{const[a,b]=s.split(':');return[a,+b]}):[]},x||{});
+const PANC=M(450,21,48,16,'Pancakes : 2 œufs, 40 g de farine de sarrasin, ½ banane, ghee (5 g), 80 g de fruits rouges, 100 g de yaourt soja','oeuf:2,sarrasin:40,banane:0.5,ghee:5,frouges:80,yaourt:100');
 const BASE=[
-{B:M(430,23,'3 œufs au plat au ghee (5 g), 50 g de pain au levain de petit épeautre, 1 kiwi','oeuf:3,ghee:5,pain:50,kiwi:1'),
- L:M(540,40,"140 g de blanc de poulet sauté, 150 g de riz basmati cuit, 150 g de carottes rôties, 20 g de feta de brebis, 8 g d'huile d'olive",'poulet:140,riz:150,carotte:150,feta:20,huile:8'),
- S:M(175,8,"150 g de yaourt soja nature, 80 g de myrtilles, 10 g d'amandes",'yaourt:150,myrtille:80,amande:10'),
- D:M(420,38,"150 g de cabillaud, 150 g de patate douce rôtie, 200 g de haricots verts, 8 g d'huile d'olive, 1 bol de bouillon d'os",'cabillaud:150,patate:150,haricot:200,huile:8,bouillon:1')},
+{B:M(430,23,34,21,'3 œufs au plat au ghee (5 g), 50 g de pain au levain de petit épeautre, 1 kiwi','oeuf:3,ghee:5,pain:50,kiwi:1'),
+ L:M(540,40,56,16,"140 g de blanc de poulet sauté, 150 g de riz basmati cuit, 150 g de carottes rôties, 20 g de feta de brebis au lait cru, 8 g d'huile d'olive",'poulet:140,riz:150,carotte:150,feta:20,huile:8'),
+ S:M(175,8,14,8,"150 g de yaourt soja nature, 80 g de myrtilles, 10 g d'amandes",'yaourt:150,myrtille:80,amande:10'),
+ D:M(420,38,38,10,"150 g de cabillaud, 150 g de patate douce rôtie, 200 g de haricots verts, 8 g d'huile d'olive, 1 bol de bouillon d'os",'cabillaud:150,patate:150,haricot:200,huile:8,bouillon:1')},
 {B:PANC,
- L:M(535,32,"Bowl : 120 g de saumon fumé, 125 g de riz basmati cuit, 60 g d'avocat, 100 g de concombre, 50 g de maïs, tamari et pointe de sriracha",'saumonfume:120,riz:125,avocat:60,concombre:100,mais:50,tamari:0,sriracha:0'),
- S:M(150,7,'1 œuf dur, 1 pomme','oeuf:1,pomme:1'),
- D:M(420,34,"150 g de blanc de poulet, 150 g de purée de patate douce, 150 g de poireaux fondus, 8 g d'huile d'olive",'poulet:150,patate:150,poireau:150,huile:8')},
-{B:M(430,17,'250 g de yaourt soja nature, 40 g de granola sans sucre ajouté, 100 g de myrtilles, 10 g de graines de chia','yaourt:250,granola:40,myrtille:100,chia:10'),
- L:M(490,36,"150 g de steak haché 5 %, 150 g de riz basmati cuit, 200 g de poêlée courgettes et poivrons, 8 g d'huile d'olive",'steak:150,riz:150,courgpoiv:200,huile:8'),
- S:M(175,9,"1 œuf dur, 1 clémentine, 10 g d'amandes",'oeuf:1,clementine:1,amande:10'),
- D:M(420,26,"Dahl : 80 g de lentilles corail (pesées sèches), lait de coco léger, épinards, curcuma, 1 bol de bouillon d'os",'lentille:80,coco:100,epinard:100,curcuma:0,bouillon:1')},
-{B:M(400,16,"2 œufs au plat, 80 g d'avocat, 50 g de pain au levain",'oeuf:2,avocat:80,pain:50'),
- L:M(530,36,"Salade de riz : 150 g de riz basmati cuit, 100 g de thon, 1 œuf dur, 100 g de tomates cerises, 20 g d'olives, 8 g d'huile d'olive",'riz:150,thon:100,oeuf:1,tomcer:100,olive:20,huile:8'),
- S:M(120,8,'150 g de yaourt soja, 1 kiwi','yaourt:150,kiwi:1'),
- D:M(420,27,"60 g de pâtes de lentilles corail (pesées sèches), sauce tomate maison, 15 g de pecorino, salade verte, 8 g d'huile d'olive, 1 bol de bouillon d'os",'pateslent:60,tomate:150,pecorino:15,salade:1,huile:8,bouillon:1'),
- N:M(110,1,'2 carrés de chocolat noir 85 %','choco:2')},
+ L:M(535,32,48,22,"Bowl : 120 g de saumon fumé, 125 g de riz basmati cuit, 60 g d'avocat, 100 g de concombre, 50 g de maïs, tamari et pointe de sriracha",'saumonfume:120,riz:125,avocat:60,concombre:100,mais:50,tamari:0,sriracha:0'),
+ S:M(150,7,17,5,'1 œuf dur, 1 pomme','oeuf:1,pomme:1'),
+ D:M(420,34,40,11,"150 g de blanc de poulet, 150 g de purée de patate douce, 150 g de poireaux fondus, 8 g d'huile d'olive",'poulet:150,patate:150,poireau:150,huile:8')},
+{B:M(430,17,42,16,'250 g de yaourt soja nature, 40 g de granola sans sucre ajouté, 100 g de myrtilles, 10 g de graines de chia','yaourt:250,granola:40,myrtille:100,chia:10'),
+ L:M(490,36,49,14,"150 g de steak haché 5 %, 150 g de riz basmati cuit, 200 g de poêlée courgettes et poivrons, 8 g d'huile d'olive",'steak:150,riz:150,courgpoiv:200,huile:8'),
+ S:M(175,9,10,10,"1 œuf dur, 1 clémentine, 10 g d'amandes",'oeuf:1,clementine:1,amande:10'),
+ D:M(420,26,46,9,"Dahl : 80 g de lentilles corail (pesées sèches), lait de coco léger, épinards, curcuma, 1 bol de bouillon d'os",'lentille:80,coco:100,epinard:100,curcuma:0,bouillon:1')},
+{B:M(400,16,28,24,"2 œufs au plat, 80 g d'avocat, 50 g de pain au levain",'oeuf:2,avocat:80,pain:50'),
+ L:M(530,36,48,15,"Salade de riz : 150 g de riz basmati cuit, 100 g de thon, 1 œuf dur, 100 g de tomates cerises, 20 g d'olives, 8 g d'huile d'olive",'riz:150,thon:100,oeuf:1,tomcer:100,olive:20,huile:8'),
+ S:M(230,9,20,10,'150 g de yaourt soja, 1 kiwi, 2 carrés de chocolat noir 85 %','yaourt:150,kiwi:1,choco:2',{moved:1}),
+ D:M(420,27,42,12,"60 g de pâtes de lentilles corail (pesées sèches), sauce tomate maison, 15 g de pecorino au lait cru, salade verte, 8 g d'huile d'olive, 1 bol de bouillon d'os",'pateslent:60,tomate:150,pecorino:15,salade:1,huile:8,bouillon:1')},
 {B:PANC,
- L:M(510,36,"150 g d'escalope de dinde, 200 g de patate douce rôtie, 150 g de haricots verts, 20 g de feta de brebis, 8 g d'huile d'olive",'dinde:150,patate:200,haricot:150,feta:20,huile:8'),
- S:M(170,3,"1 pomme, 15 g d'amandes",'pomme:1,amande:15'),
- D:M(445,31,"130 g de saumon frais au four, 100 g de riz basmati cuit, 200 g d'épinards, citron",'saumon:130,riz:100,epinard:200,citron:0.5')},
-{B:M(460,22,'Brunch : 2 œufs brouillés, 50 g de pain au levain, 30 g de chèvre frais, 100 g de fruits rouges','oeuf:2,pain:50,chevre:30,frouges:100'),
- L:M(700,35,'Repas extérieur : une protéine visible, des légumes, un féculent simple non frit, une seule exception','',{resto:1}),
- S:M(30,0,'1 verre de kombucha','kombucha:1'),
- D:M(350,22,"Soupe de légumes au bouillon d'os, 2 œufs mollets, 30 g de pain au levain",'soupe:300,bouillon:1,oeuf:2,pain:30')},
-{B:M(430,17,'250 g de yaourt soja, 40 g de granola sans sucre, 1 poire en morceaux','yaourt:250,granola:40,poire:1'),
- L:M(595,44,"180 g de poulet rôti, 200 g de pommes de terre vapeur, 200 g de carottes et courgettes rôties, 8 g d'huile d'olive",'poulet:180,pdt:200,carcourg:200,huile:8'),
- S:M(180,8,'150 g de yaourt soja, 2 carrés de chocolat noir 85 %','yaourt:150,choco:2'),
- D:M(400,22,'Croque au levain : 70 g de pain au levain, 40 g de poulet, 30 g de chèvre, salade verte, 1 bol de soupe de légumes maison','pain:70,poulet:40,chevre:30,salade:1,soupe:250')}];
+ L:M(510,36,42,13,"150 g d'escalope de dinde, 200 g de patate douce rôtie, 150 g de haricots verts, 20 g de feta de brebis au lait cru, 8 g d'huile d'olive",'dinde:150,patate:200,haricot:150,feta:20,huile:8'),
+ S:M(170,3,18,8,"1 pomme, 15 g d'amandes",'pomme:1,amande:15'),
+ D:M(445,31,30,19,"130 g de saumon frais au four, 100 g de riz basmati cuit, 200 g d'épinards, citron",'saumon:130,riz:100,epinard:200,citron:0.5')},
+{B:M(460,22,35,25,'Brunch : 2 œufs brouillés, 50 g de pain au levain, 30 g de chèvre frais, 100 g de fruits rouges','oeuf:2,pain:50,chevre:30,frouges:100'),
+ L:M(700,35,60,30,'Repas extérieur : une protéine visible, des légumes, un féculent simple non frit, une seule exception (dessert partagé, verre de vin ou entrée)','',{resto:1}),
+ S:M(30,0,7,0,'1 verre de kombucha peu sucré','kombucha:1'),
+ D:M(350,22,25,15,"Soupe de légumes au bouillon d'os, 2 œufs mollets, 30 g de pain au levain",'soupe:300,bouillon:1,oeuf:2,pain:30')},
+{B:M(430,17,42,16,'250 g de yaourt soja, 40 g de granola sans sucre, 1 poire en morceaux','yaourt:250,granola:40,poire:1'),
+ L:M(595,44,48,20,"180 g de poulet rôti, 200 g de pommes de terre vapeur, 200 g de carottes et courgettes rôties, 8 g d'huile d'olive",'poulet:180,pdt:200,carcourg:200,huile:8'),
+ S:M(180,8,10,12,'150 g de yaourt soja, 2 carrés de chocolat noir 85 %','yaourt:150,choco:2'),
+ D:M(400,22,48,12,'Croque au levain : 70 g de pain au levain, 40 g de poulet, 30 g de chèvre, salade verte, 1 bol de soupe de légumes maison','pain:70,poulet:40,chevre:30,salade:1,soupe:250')}];
 const VAR=[
-{L:M(540,40,"140 g d'escalope de dinde sautée, 150 g de riz basmati cuit, 150 g de carottes rôties, 20 g de feta de brebis, 8 g d'huile d'olive",'dinde:140,riz:150,carotte:150,feta:20,huile:8'),
- D:M(420,38,"150 g de lieu noir, 150 g de patate douce rôtie, 200 g de haricots verts, 8 g d'huile d'olive, 1 bol de bouillon d'os",'lieu:150,patate:150,haricot:200,huile:8,bouillon:1')},
-{L:M(535,32,"Bowl : 120 g de truite fumée, 125 g de riz basmati cuit, 60 g d'avocat, 100 g de concombre, 50 g de maïs, tamari et pointe de sriracha",'truite:120,riz:125,avocat:60,concombre:100,mais:50,tamari:0,sriracha:0'),
- D:M(420,34,"150 g de blanc de poulet, 150 g de purée de patate douce, 150 g d'épinards, 8 g d'huile d'olive",'poulet:150,patate:150,epinard:150,huile:8')},
-{L:M(490,36,"150 g de blanc de poulet, 150 g de riz basmati cuit, 200 g de poêlée courgettes et poivrons, 8 g d'huile d'olive",'poulet:150,riz:150,courgpoiv:200,huile:8'),
- D:M(420,26,"Soupe de lentilles corail, carotte et coco : 80 g de lentilles corail (sèches), carotte, lait de coco léger, curcuma, 1 bol de bouillon d'os",'lentille:80,carotte:150,coco:100,curcuma:0,bouillon:1')},
-{L:M(530,36,"Salade de riz : 150 g de riz basmati cuit, 100 g de sardines, 1 œuf dur, 100 g de tomates cerises, 20 g d'olives, 8 g d'huile d'olive",'riz:150,sardine:100,oeuf:1,tomcer:100,olive:20,huile:8')},
-{L:M(510,36,"150 g d'escalope de dinde, 200 g de pommes de terre rôties, 150 g de haricots verts, 20 g de feta de brebis, 8 g d'huile d'olive",'dinde:150,pdt:200,haricot:150,feta:20,huile:8'),
- D:M(445,31,"130 g de maquereau au four, 100 g de riz basmati cuit, 200 g d'épinards, citron",'maquereau:130,riz:100,epinard:200,citron:0.5')},
+{L:M(540,40,56,16,"140 g d'escalope de dinde sautée, 150 g de riz basmati cuit, 150 g de carottes rôties, 20 g de feta de brebis au lait cru, 8 g d'huile d'olive",'dinde:140,riz:150,carotte:150,feta:20,huile:8'),
+ D:M(420,38,38,10,"150 g de lieu noir, 150 g de patate douce rôtie, 200 g de haricots verts, 8 g d'huile d'olive, 1 bol de bouillon d'os",'lieu:150,patate:150,haricot:200,huile:8,bouillon:1')},
+{L:M(535,32,48,22,"Bowl : 120 g de truite fumée, 125 g de riz basmati cuit, 60 g d'avocat, 100 g de concombre, 50 g de maïs, tamari et pointe de sriracha",'truite:120,riz:125,avocat:60,concombre:100,mais:50,tamari:0,sriracha:0'),
+ D:M(420,34,40,11,"150 g de blanc de poulet, 150 g de purée de patate douce, 150 g d'épinards, 8 g d'huile d'olive",'poulet:150,patate:150,epinard:150,huile:8')},
+{L:M(490,36,49,14,"150 g de blanc de poulet, 150 g de riz basmati cuit, 200 g de poêlée courgettes et poivrons, 8 g d'huile d'olive",'poulet:150,riz:150,courgpoiv:200,huile:8'),
+ D:M(420,26,46,9,"Soupe de lentilles corail, carotte et coco : 80 g de lentilles corail (sèches), carotte, lait de coco léger, curcuma, 1 bol de bouillon d'os",'lentille:80,carotte:150,coco:100,curcuma:0,bouillon:1')},
+{L:M(530,36,48,15,"Salade de riz : 150 g de riz basmati cuit, 100 g de sardines, 1 œuf dur, 100 g de tomates cerises, 20 g d'olives, 8 g d'huile d'olive",'riz:150,sardine:100,oeuf:1,tomcer:100,olive:20,huile:8')},
+{L:M(510,36,42,13,"150 g d'escalope de dinde, 200 g de pommes de terre rôties, 150 g de haricots verts, 20 g de feta de brebis au lait cru, 8 g d'huile d'olive",'dinde:150,pdt:200,haricot:150,feta:20,huile:8'),
+ D:M(445,31,30,19,"130 g de maquereau au four, 100 g de riz basmati cuit, 200 g d'épinards, citron",'maquereau:130,riz:100,epinard:200,citron:0.5')},
 {},
-{L:M(595,44,"180 g de rôti de dinde, 200 g de pommes de terre vapeur, 200 g de carottes et courgettes rôties, 8 g d'huile d'olive",'rotidinde:180,pdt:200,carcourg:200,huile:8')}];
+{L:M(595,44,48,20,"180 g de rôti de dinde, 200 g de pommes de terre vapeur, 200 g de carottes et courgettes rôties, 8 g d'huile d'olive",'rotidinde:180,pdt:200,carcourg:200,huile:8')}];
+const FISH={saumon:1,saumonfume:1,truite:1,maquereau:1,sardine:1};
+const COACH_START=new Date(2026,10,19);
+const SUPS={
+ glut:{n:'Glutamine 5 g',w:'D',i:'🥄',d:'Au dîner, dans un verre d\'eau. Cure de 8 à 12 semaines.'},
+ d3:{n:'Vitamine D3 3000 UI',w:'D',i:'☀️',d:'Au dîner, avec du gras. Tout l\'hiver.'},
+ coll:{n:'Collagène 10 g',w:'D',i:'🍵',d:'Le soir, dans une tisane ou une boisson chaude. Ajoute 9 g de protéines.'},
+ b:{n:'Vitamines B9 + B12',w:'D',i:'💊',d:'B12 et folates en bas de norme, et la pilule tire dessus. À valider avec ta médecin.',warn:1},
+ om3:{n:'Oméga-3 2 g',w:'D',i:'🐟',d:'Ton endocrinologue t\'a dit non : à valider avec elle avant de commencer. En attendant, 2 à 3 poissons gras par semaine.',warn:1},
+ mg:{n:'Magnésium 300 mg',w:'D',i:'🌙',d:'Au dîner.'},
+ zn:{n:'Zinc 15 mg',w:'D',i:'🛡️',d:'Au dîner, jamais à jeun. Cure de 2 à 3 mois.'}};
+const RECS=[
+{c:'sale',n:'Foie de volaille poêlé, oignons fondants & thym',b:'Fer héminique, vitamine B12 et vitamine A : l\'aliment le plus dense de la nature.',
+ ing:['150 g de foies de volaille','1 oignon jaune (≈ 125 g)','10 g de ghee','1 gousse d\'ail','2 brins de thym frais','½ c. à s. de vinaigre de cidre','Sel marin, poivre'],
+ st:['Émincer l\'oignon et le faire fondre 12 min à feu doux dans la moitié du ghee, jusqu\'à coloration dorée. Réserver.','Éponger les foies, saler. Les saisir 2 min par face à feu vif dans le reste du ghee, avec l\'ail écrasé et le thym : cœur rosé.','Déglacer au vinaigre, remettre l\'oignon, poivrer. Servir aussitôt.'],
+ note:'Très riche en vitamine A : à garder occasionnel, et à éviter le jour où tu seras enceinte.'},
+{c:'sale',n:'Saumon rôti au ghee & légumes racines',b:'Oméga-3, vitamine D et astaxanthine : un plat anti-inflammatoire et rassasiant.',
+ ing:['1 pavé de saumon (≈ 130 g)','150 g de carottes','125 g de panais','15 g de ghee','½ citron','½ c. à s. d\'huile d\'olive','Persil, sel, poivre'],
+ st:['Préchauffer à 200 °C. Tailler carottes et panais en bâtonnets, enrober d\'huile d\'olive et de sel, rôtir 25 min.','Poser le pavé sur les légumes, parsemer de ghee, enfourner 10 à 12 min.','Arroser de jus de citron, parsemer de persil.'],
+ adapt:'Ghee à la place du beurre (pas de lait de vache).'},
+{c:'sale',n:'Œufs cocotte aux épinards & ghee',b:'La choline du jaune, plus folates et magnésium des épinards.',
+ ing:['2 œufs','100 g d\'épinards frais','8 g de ghee','2 c. à s. de crème de coco','Noix de muscade, sel, poivre'],
+ st:['Préchauffer à 180 °C. Faire tomber les épinards au ghee 3 min, avec muscade et sel.','Mettre dans un ramequin, verser la crème de coco, casser les 2 œufs.','Cuire au bain-marie 12 à 14 min : blanc pris, jaune coulant.'],
+ adapt:'Crème de coco à la place de la crème entière (pas de lait de vache).'},
+{c:'sale',n:'Bœuf haché, patate douce rôtie & avocat',b:'Protéines, glucides à index modéré et bons gras dans un seul bol.',
+ ing:['150 g de bœuf haché (5 à 15 % MG)','1 patate douce (≈ 200 g)','½ avocat mûr','½ c. à c. de paprika fumé','½ c. à c. de cumin','Persil plat','Huile d\'olive, sel'],
+ st:['Préchauffer à 200 °C. Patate douce en dés, huile et sel, rôtir 30 min.','Saisir le bœuf à feu vif avec cumin et paprika, 6 à 8 min.','Dresser, ajouter l\'avocat tranché et le persil.'],
+ adapt:'Persil à la place de la coriandre.'},
+{c:'sale',n:'Sardines grillées, salsa verde & fenouil rôti',b:'Oméga-3, calcium et sélénium, avec très peu de métaux lourds.',
+ ing:['4 sardines fraîches (≈ 200 g)','½ bulbe de fenouil','½ bouquet de persil plat','Quelques feuilles de menthe','½ c. à s. de câpres','½ gousse d\'ail','2 c. à s. d\'huile d\'olive','½ citron'],
+ st:['Fenouil en lamelles, un filet d\'huile, rôtir 20 min à 200 °C.','Vider et écailler les sardines, saler. Griller 3 min par face.','Ciseler persil, menthe, câpres et ail ; détendre à l\'huile et au citron. Napper les sardines.'],
+ adapt:'Fenouil rôti plutôt que cru : plus doux pour ton intestin.'},
+{c:'sale',n:'Velouté de butternut au bouillon d\'os & curcuma',b:'Collagène du bouillon, fibres douces de la courge : très confortable pour le ventre.',
+ ing:['300 g de butternut','250 ml de bouillon d\'os','½ oignon','½ c. à c. de curcuma','1 pincée de poivre noir','½ c. à s. de ghee','2 c. à s. de crème de coco'],
+ st:['Faire suer l\'oignon au ghee. Ajouter la courge en cubes, le curcuma et le poivre.','Couvrir de bouillon, mijoter 20 min, puis mixer finement.','Servir avec un filet de crème de coco.'],
+ note:'Compte comme 1 bol de bouillon d\'os.'},
+{c:'sale',n:'Poulet rôti citron-ail & légumes verts',b:'Protéines complètes et vitamines B, avec un jus de cuisson parfumé.',
+ ing:['2 cuisses de poulet (≈ 350 g)','½ citron','½ tête d\'ail','100 g de courgette','100 g de haricots verts','1 c. à s. d\'huile d\'olive','Thym, romarin'],
+ st:['Préchauffer à 200 °C. Enrober le poulet d\'huile, d\'herbes et de sel ; ajouter l\'ail en chemise et le citron en quartiers.','Rôtir 40 à 45 min en arrosant de jus.','Cuire courgette et haricots à la vapeur 8 min. Servir avec le jus.'],
+ adapt:'Courgette à la place du brocoli (pas de choux pour toi).'},
+{c:'sale',n:'Salade tiède de lentilles, betterave & feta de brebis',b:'Protéines végétales, fibres et fer, avec la betterave antioxydante.',
+ ing:['75 g de lentilles vertes (sèches)','1 betterave crue (≈ 150 g)','40 g de feta de brebis au lait cru','½ échalote','1 c. à s. d\'huile d\'olive','½ c. à s. de vinaigre balsamique','Persil, sel, poivre'],
+ st:['Rôtir la betterave en cubes 35 min à 200 °C. Cuire les lentilles 20 min, égoutter.','Mélanger les lentilles tièdes, l\'échalote et la vinaigrette.','Ajouter la betterave, émietter la feta, parsemer de persil.'],
+ note:'Riche en fibres : commence par une demi-portion si ton ventre est sensible ce jour-là.'},
+{c:'sale',n:'Curry doux de crevettes au lait de coco & épinards',b:'Protéines maigres et sélénium, avec des épices digestes.',
+ ing:['150 g de crevettes décortiquées','200 ml de lait de coco (léger)','75 g d\'épinards','½ oignon','1 gousse d\'ail','½ c. à s. de pâte de curry doux','½ c. à c. de gingembre râpé','Basilic ou persil'],
+ st:['Faire suer oignon, ail et gingembre. Ajouter la pâte de curry 1 min, puis le lait de coco ; mijoter 5 min.','Ajouter les crevettes 4 min, puis les épinards jusqu\'à ce qu\'ils flétrissent.','Parsemer d\'herbes et servir.'],
+ adapt:'Sans coriandre, lait de coco léger et curry doux, pour ton reflux.'},
+{c:'sale',n:'Tartare de bœuf, jaune d\'œuf & herbes',b:'B12, zinc et acides aminés intacts : une viande crue très biodisponible.',
+ ing:['150 g de filet ou rumsteck très frais','1 jaune d\'œuf extra-frais','½ échalote','½ c. à s. de câpres','½ c. à s. de moutarde','½ c. à c. de sauce Worcestershire','Persil, ciboulette, huile d\'olive'],
+ st:['Tailler le bœuf au couteau en petits dés, garder au frais.','Hacher échalote, câpres et herbes ; mélanger avec la moutarde, la Worcestershire, un filet d\'huile, sel et poivre.','Dresser, creuser un puits et y déposer le jaune.'],
+ note:'Viande d\'origine sûre et très fraîche. Déconseillé pendant une grossesse.'},
+{c:'sucre',n:'Mousse au chocolat noir & avocat',b:'Magnésium et flavanols du cacao, texture aérienne sans crème.',
+ ing:['1 avocat mûr','20 g de cacao cru en poudre','1 c. à s. de sirop d\'érable','25 g de chocolat noir 85 % fondu','½ c. à c. de vanille','1 pincée de sel'],
+ st:['Mixer avocat, cacao, sirop, vanille et sel jusqu\'à obtenir une crème lisse.','Incorporer le chocolat fondu ; détendre avec un peu de lait végétal si besoin.','Réfrigérer 1 h.'],
+ note:'Contient du sirop et du chocolat : dessert plaisir, plutôt à midi qu\'au soir (reflux).',occ:1},
+{c:'sucre',n:'Pudding de chia, lait de coco & baies',b:'Fibres solubles et oméga-3 végétaux : une satiété longue.',
+ ing:['30 g de graines de chia','150 ml de lait de coco','75 g de baies (myrtilles, framboises)','½ c. à s. de sirop d\'érable','½ c. à c. de vanille'],
+ st:['Mélanger chia, lait de coco, sirop et vanille. Fouetter, attendre 5 min, fouetter à nouveau.','Réfrigérer 4 h ou toute la nuit.','Servir en couches avec les baies.'],
+ note:'Pauvre en protéines : ajoute 100 g de yaourt de brebis ou de soja pour en faire un petit-déj.',occ:1},
+{c:'sucre',n:'Energy balls dattes, cacao & noix',b:'Une énergie dense et stable, sans sucre ajouté.',
+ ing:['150 g de dattes Medjool dénoyautées','80 g de noix','40 g de cacao cru','30 g de flocons d\'avoine','1 pincée de sel'],
+ st:['Mixer noix et avoine en poudre grossière.','Ajouter dattes, cacao et sel ; mixer en pâte collante.','Former 12 à 14 boules, rouler dans le cacao, réfrigérer 30 min.'],
+ note:'Pour 12 à 14 boules. 1 à 2 boules en collation, pas plus.',batch:1},
+{c:'sucre',n:'Pommes rôties cannelle, ghee & noix',b:'La pectine de la pomme cuite, douce pour l\'intestin.',
+ ing:['2 pommes','½ c. à s. de ghee','½ c. à c. de cannelle','20 g de noix concassées','½ c. à s. de miel (facultatif)','Zeste d\'orange'],
+ st:['Préchauffer à 180 °C. Évider les pommes, déposer le ghee, la cannelle et le miel au cœur.','Rôtir 25 à 30 min.','Parsemer de noix et de zeste. Servir tiède.']},
+{c:'sucre',n:'Panna cotta coco & coulis de fruits rouges',b:'La gélatine apporte glycine et proline pour la peau et l\'intestin.',
+ ing:['200 ml de lait de coco','3 g de gélatine (1 feuille et demie)','1 c. à s. de sirop d\'érable','½ c. à c. de vanille','75 g de fruits rouges','½ c. à s. de miel'],
+ st:['Ramollir la gélatine dans l\'eau froide. Chauffer lait de coco, sirop et vanille sans bouillir ; y dissoudre la gélatine essorée.','Couler en verrines, réfrigérer 4 h.','Mixer fruits rouges et miel en coulis, napper au moment de servir.'],occ:1},
+{c:'sucre',n:'Brownie patate douce & cacao',b:'Fondant et plein de fibres, avec moins de sucre qu\'un brownie classique.',
+ ing:['400 g de purée de patate douce cuite','60 g de cacao','80 g de purée d\'amande','3 œufs','50 g de sirop d\'érable','30 g de chocolat 85 %','½ c. à c. de levure, 1 pincée de sel'],
+ st:['Préchauffer à 175 °C. Mélanger purée, œufs, purée d\'amande et sirop.','Incorporer cacao, levure et sel. Verser dans un moule chemisé, parsemer de chocolat.','Cuire 25 à 30 min. Laisser refroidir avant de couper.'],
+ note:'Pour un moule entier (≈ 8 parts). 1 part en collation.',batch:1,occ:1},
+{c:'sucre',n:'Crème « lait d\'or » au curcuma',b:'Curcuma, gingembre et poivre : réconfortant et anti-inflammatoire.',
+ ing:['200 ml de lait de coco','½ c. à c. de curcuma','¼ c. à c. de gingembre','1 pincée de poivre noir et de cannelle','1 c. à s. de miel','2 g de gélatine (1 feuille) ou ½ c. à c. d\'agar-agar'],
+ st:['Chauffer le lait de coco avec les épices et le miel 5 min, sans bouillir.','Hors du feu, dissoudre la gélatine essorée (ou faire bouillir 2 min avec l\'agar).','Couler en ramequins, réfrigérer 3 h.'],occ:1},
+{c:'sucre',n:'Yaourt de brebis, miel cru, pollen & noix',b:'Protéines et probiotiques, prêt en 3 minutes.',
+ ing:['150 g de yaourt de brebis ou de chèvre','1 c. à s. de miel cru','1 c. à c. de pollen d\'abeille','20 g de noix','½ c. à c. de graines de courge'],
+ st:['Verser le yaourt dans un bol.','Napper de miel.','Parsemer de pollen, de noix concassées et de graines de courge.'],
+ adapt:'Yaourt de brebis ou de chèvre à la place du yaourt grec (lait de vache).'},
+{c:'sucre',n:'Banana bread à la farine d\'amande',b:'Plus de protéines et de fibres, la banane mûre sucre naturellement.',
+ ing:['3 bananes mûres','200 g de farine d\'amande','3 œufs','40 g de purée d\'amande','1 c. à c. de levure','1 c. à c. de cannelle','40 g de noix de pécan, 1 pincée de sel'],
+ st:['Préchauffer à 175 °C. Écraser les bananes, mélanger avec les œufs et la purée d\'amande.','Incorporer farine d\'amande, levure, cannelle et sel.','Verser dans un moule à cake, disposer les pécans, cuire 40 à 45 min.'],
+ note:'Pour un cake entier (≈ 8 tranches). Se congèle bien en tranches.',batch:1},
+{c:'sucre',n:'Sorbet minute mangue-coco',b:'Vitamine C et fibres de la mangue, sans crème ni sucre ajouté.',
+ ing:['200 g de mangue surgelée','75 ml de lait de coco','½ c. à s. de jus de citron vert','½ c. à s. de miel (facultatif)','Zeste de citron vert'],
+ st:['Mixer la mangue, le lait de coco et le citron vert jusqu\'à texture de sorbet.','Servir aussitôt, avec le zeste.']},
+{c:'base',n:'Bouillon d\'os façon asiatique',b:'Collagène, glycine et minéraux pour la paroi intestinale : la base de tes soupes et de tes 3 à 4 bols par semaine.',
+ ing:['1,5 kg d\'os à moelle, de jarret de bœuf ou de carcasses de volaille','1 oignon','4 cm de gingembre','1 tête d\'ail','2 anis étoilés','1 bâton de cannelle','10 g de kombu','2 c. à s. de vinaigre de cidre','2 c. à s. de sauce de poisson','3 oignons nouveaux','3 L d\'eau'],
+ st:['Colorer les os 30 min au four à 220 °C. Griller à sec le gingembre et l\'oignon coupés en deux.','Mettre os, eau et vinaigre dans une grande marmite ; porter à frémissement et écumer. Ajouter ail, anis et cannelle.','Mijoter à couvert, très doucement, 12 à 24 h (ou 3 h à l\'autocuiseur). Ajouter le kombu la dernière heure.','Filtrer, assaisonner de sauce de poisson, parsemer d\'oignons nouveaux. Il doit gélifier au froid.'],
+ note:'Pour toute la semaine. 4 jours au frigo, 3 mois au congélateur : congèle-le en portions de 250 ml.',batch:1}];
 
-const NDAYS=60, START=new Date(2026,10,23);
-const dateOf=j=>new Date(2026,10,22+j);
+const START=new Date(2027,0,4);
+const dateOf=j=>new Date(2027,0,3+j);
+const P3W=24;const P1W=()=>4+(S.ext1||0);const P2W=()=>16+(S.ext2||0);
+const ND=()=>(P1W()+P2W()+P3W)*7;const NW=()=>P1W()+P2W()+P3W;
+const realJ=()=>{const t=new Date();const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((t0-START)/864e5)+1};
+const phaseOf=j=>{const w=Math.ceil(j/7);return w<=P1W()?1:w<=P1W()+P2W()?2:3};
+const phaseWeek=j=>{const w=Math.ceil(j/7);const ph=phaseOf(j);return ph===1?w:ph===2?w-P1W():w-P1W()-P2W()};
+const waterL=j=>phaseOf(j)===1&&j<13?[1,1.25,1.5,1.75][Math.floor((j-1)/3)]:2;
+const kcalTarget=j=>phaseOf(j)===3?1550+100*(S.pal||0):1550;
 const fdate=d=>d.getDate()+' '+MOIS[d.getMonth()];
-const todayJ=()=>{const t=new Date();const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.min(NDAYS,Math.max(1,Math.round((t0-START)/864e5)+1))};
+const todayJ=()=>Math.min(ND(),Math.max(1,realJ()));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isVar=j=>Math.floor((j-1)/7)%2===1;
-function planMeal(j,k){const w=(j-1)%7;const v=isVar(j);const m=(v&&VAR[w][k])||BASE[w][k];if(!m)return null;
-  if(m.resto){const alt=(v&&VAR[1].L)||BASE[1].L;return Object.assign({},m,{alt})}return m}
+function planMeal(j,k){const w=(j-1)%7;const v=isVar(j);let m=(v&&VAR[w][k])||BASE[w][k];if(!m)return null;
+  if(m.resto){const alt=(v&&VAR[1].L)||BASE[1].L;return Object.assign({},m,{alt})}
+  if((k==='B'&&!S.kefPM)||(k==='S'&&S.kefPM))m=Object.assign({},m,{desc:m.desc+' + 1 petit kéfir (100 g)',ing:m.ing.concat([['kefir',1]]),kcal:m.kcal+60,p:m.p+3,g:m.g+4,l:m.l+3,kef:1});
+  return m}
 const keyOf=(j,k)=>j+'-'+k;
 
 /* ---------- état ---------- */
-function defaults(){const s={v:1,done:{},out:{},belly:{},pantry:{},recipes:[],repl:{},checked:{},extra:{}};
-  for(let j=1;j<=10;j++)for(const[k]of MK)if(planMeal(j,k))s.done[keyOf(j,k)]=true;
-  Object.assign(s.out,{'4-D':true,'7-D':true,'9-L':true,'10-D':true,'13-L':false});
-  s.label={'4-D':'Chez des amis','7-D':'Restaurant','9-L':'Restaurant','10-D':'Fondue au restaurant','6-L':'Restaurant'};
-  return s}
+function defaults(){return{v:3,done:{},out:{},belly:{},pantry:{},recipes:[],repl:{},checked:{},extra:{},day:{},label:{},ext1:0,ext2:0,pal:0,kefPM:false,sup:{glut:true,d3:true,coll:true,mg:true,zn:true,b:false,om3:false}}}
 let S=defaults();
-const LS='primus60-v1';
+const LS='primus-phases-v1';
 try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign(defaults(),JSON.parse(raw))}catch(e){}
 let saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
@@ -239,54 +410,143 @@ function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setIt
 function isOut(j,k){const m=planMeal(j,k);const key=keyOf(j,k);return key in S.out?!!S.out[key]:!!(m&&m.resto)}
 function effMeal(j,k){const m=planMeal(j,k);if(!m)return null;const key=keyOf(j,k);
   const rid=S.repl[key];const r=rid&&S.recipes.find(x=>x.id===rid);
-  if(r)return{kcal:+r.kcal||0,p:+r.p||0,desc:r.ing.map(i=>i.name).join(', '),ing:[],cing:r.ing,title:r.name,repl:true};
+  if(r)return{kcal:+r.kcal||0,p:+r.p||0,g:null,l:null,desc:r.ing.map(i=>i.name).join(', '),ing:[],cing:r.ing,title:r.name,repl:true};
   if(m.resto&&!isOut(j,k))return Object.assign({},m.alt,{planB:true});
   return m}
 
 /* ---------- navigation ---------- */
 let tab='semaine', selJ=todayJ(), fromToday=true;
 const weekOf=j=>Math.ceil(j/7);
-const weekDays=w=>{const a=[];for(let j=(w-1)*7+1;j<=Math.min(w*7,NDAYS);j++)a.push(j);return a};
+const weekDays=w=>{const a=[];for(let j=(w-1)*7+1;j<=Math.min(w*7,ND());j++)a.push(j);return a};
 const view=document.getElementById('view');
 function setHead(sub,title){document.getElementById('hSub').textContent=sub;document.getElementById('hTitle').textContent=title}
 
-function wkBar(w){const tw=weekOf(todayJ());let h='<div class="wks" id="wks">';
-  for(let i=1;i<=9;i++){const d=weekDays(i);h+=`<button class="wkc ${i===w?'on':''} ${i===tw?'now':''}" data-act="wkGo" data-w="${i}">S${i}<small>${dateOf(d[0]).getDate()} ${MOIS[dateOf(d[0]).getMonth()]}</small></button>`}
+function wkBar(w){const tw=realJ()>=1?weekOf(todayJ()):0;let h='<div class="wks" id="wks">';
+  for(let i=1;i<=NW();i++){const d=weekDays(i);const ph=phaseOf(d[0]);h+=`<button class="wkc ${i===w?'on':''} ${i===tw?'now':''} ph${ph}" data-act="wkGo" data-w="${i}">S${i}<small>${dateOf(d[0]).getDate()} ${MOIS[dateOf(d[0]).getMonth()]}</small></button>`}
   return h+'</div>'}
 function centerWk(){const el=document.querySelector('.wkc.on');const box=document.getElementById('wks');if(el&&box)box.scrollLeft=el.offsetLeft-box.clientWidth/2+el.clientWidth/2}
+/* ---------- journée PRIMUS, bannières, repères ---------- */
+let jourOpen=null;
+function banners(j){let h='';const dow=(j-1)%7,ph=phaseOf(j),pw=phaseWeek(j);
+  if(realJ()<1&&j===1)h+=`<div class="ban tip">⏳ <b>Ton programme démarre le lundi 4 janvier</b>, dans ${1-realJ()} jour${1-realJ()>1?'s':''}. D'ici là : courses de base, tes petits kéfirs au frigo, et un bouillon d'os à préparer le dimanche 3.</div>`;
+  if(ph===2&&pw===1&&dow===0)h+=`<div class="ban bilan">🔥 <b>Phase 2 · Perdre du gras</b> : ≈ 1 550 kcal par jour, 100 à 120 g de protéines, renfo 3 fois par semaine.</div>`;
+  if(ph===3&&pw===1&&dow===0)h+=`<div class="ban bilan">🏛️ <b>Phase 3 · Construire ton physique</b> : on remonte de 100 kcal à la fois, le renfo devient le levier principal.</div>`;
+  if(ph===1&&pw===4&&dow===0)h+=`<div class="ban tip">🐐 <b>Test de la semaine</b> : 2 c. à s. de kéfir ou de yaourt de chèvre ou de brebis. Note ton ventre.</div>`;
+  if(ph>=2&&dow===0)h+=`<div class="ban bilan">⚖️ <b>Pesée à jeun aujourd'hui</b>${pw%2===1?', et tour de taille':''}${pw%4===1?', et photos du mois':''}. Une seule pesée par semaine.</div>`;
+  if(dow===6&&j<ND())h+=`<div class="ban batch">🍳 <b>Batch cooking (45 min)</b> : riz basmati pour 3 jours, une protéine cuite d'avance, légumes rôtis et une grande casserole de bouillon d'os.</div>`;
+  return h}
+function jourTL(j,C){const d=S.day[j]||{};
+  const ck=(f,lab)=>`<button class="ck ${d[f]?'on':''}" data-act="dx" data-f="${f}">${d[f]?'✓ ':''}${lab}</button>`;
+  const fn=d.fn||1,tn=d.tn||1;const ph=phaseOf(j),seance=[0,2,4].includes((j-1)%7);
+  const sups=Object.keys(SUPS).filter(k=>S.sup[k]).map(k=>ck('s_'+k,SUPS[k].i+' '+SUPS[k].n)).join('');
+  const fr=Array.from({length:fn},(_,i)=>ck('f'+(i+1),'🍎 Fruit'+(fn>1?' '+(i+1):''))).join('')+(fn<4?`<button class="ck plus" data-act="addn" data-f="fn" aria-label="Ajouter un fruit">+ fruit</button>`:'');
+  const ti=Array.from({length:tn},(_,i)=>ck('t'+(i+1),'🍵 Tisane'+(tn>1?' '+(i+1):''))).join('')+(tn<4?`<button class="ck plus" data-act="addn" data-f="tn" aria-label="Ajouter une tisane">+ tisane</button>`:'');
+  const slots=[
+   ['Au réveil',`<div class="stx"><b>L-Thyroxine</b> à jeun, avec un grand verre d'eau. Rien d'autre pendant 30 min.</div><div class="cks">${ck('levo','💊 L-Thyroxine')}</div>`],
+   ['8 h – 9 h',C.B||''],
+   ['Avant midi',`<div class="stx"><b>Eau du jour : ${String(waterL(j)).replace('.',',')} L</b>${ph===1&&j<13?' (palier : +250 ml tous les 3 jours)':''}. Gourde 1 terminée avant midi.</div><div class="cks">${ck('g1','💧 Gourde 1')}</div>`],
+   ['13 h',(C.L||'')+`<div class="stx">Assise, sans écran, puis 10 min de marche.</div>`],
+   ['16 h 30',(C.S||'')+`<div class="cks">${ck('g2','💧 Gourde 2 avant 17 h')}</div>`],
+   ['18 h – 19 h',(C.D||'')+(sups?`<div class="stx">Tes compléments, au dîner, loin de la L-Thyroxine.</div><div class="cks">${sups}</div>`:'')],
+   ['Après le dîner',`<div class="stx">Plus rien, sauf une tisane (romarin ou pissenlit).</div>`],
+   ['Dans la journée',`<div class="stx">Fruits entiers et tisanes : ajoute-en avec « + ».</div><div class="cks">${fr}</div><div class="cks">${ti}</div>
+     <div class="stx" style="margin-top:8px">${ph===1?'Marche de 20 à 30 min et ton renfo de 10 min.':seance?'Séance de renfo du jour et 7 000 à 8 000 pas.':'Renfo de 10 min et 7 000 à 8 000 pas.'}</div>
+     <div class="cks">${ph===1?ck('mv','🚶 Marche 20–30 min')+ck('rf','💪 Renfo 10 min'):ck('mv','🚶 7 000–8 000 pas')+ck('rf',seance?'🏋️ Séance renfo':'💪 Renfo 10 min')}</div>`]];
+  const keys=['levo','g1','g2','mv','rf'].concat(Object.keys(SUPS).filter(k=>S.sup[k]).map(k=>'s_'+k),Array.from({length:fn},(_,i)=>'f'+(i+1)),Array.from({length:tn},(_,i)=>'t'+(i+1)));
+  const mk=MK.filter(([k])=>planMeal(j,k)&&!isOut(j,k)).map(([k])=>keyOf(j,k));
+  const n=keys.filter(f=>d[f]).length+mk.filter(x=>S.done[x]).length,tot=keys.length+mk.length;
+  return `<div class="tlh"><b>🗓️ Ma journée PRIMUS</b><span>${n}/${tot} ✓</span></div><div class="tline">${slots.map(x=>`<section class="slot"><div class="sl">${x[0]}</div>${x[1]}</section>`).join('')}</div>`}
+function wkRep(w){let fish=0,bou=0;for(const j of weekDays(w))for(const[k]of MK){if(!planMeal(j,k)||isOut(j,k))continue;const m=effMeal(j,k);if(!m.ing)continue;
+    if(m.ing.some(([id])=>FISH[id]))fish++;for(const[id,q]of m.ing)if(id==='bouillon')bou+=q}
+  return `<div class="card wkrep">Cette semaine dans ton plan : <b>🐟 ${fish} repas de poisson gras</b> (repère 2 à 3) · <b>🍲 ${bou} bols de bouillon d'os</b> (repère 3 à 4).</div>`}
+const VMAP=[['saumon',1],['maquereau',1],['cabillaud',2],['lieu',2],['poulet',6],['dinde',6],['rotidinde',6],['steak',3],['sardine',4],['thon',4],['soupe',5],['lentille',8]];
+function varBtn(j,k,m,out){if(out||m.repl||!m.ing||phaseOf(j)<2||(k!=='L'&&k!=='D'))return'';const hit=VMAP.find(([id])=>m.ing.some(x=>x[0]===id));if(!hit)return'';
+  return `<button class="sm vb" data-act="recShow" data-i="${hit[1]}">💡 Variante PRIMUS</button>`}
+function recHTML(r){return `<div class="rb" style="padding:0"><p style="margin:0;color:var(--muted)">${esc(r.b)}</p>${r.adapt?`<p style="margin:6px 0 0"><b>Adapté :</b> ${esc(r.adapt)}</p>`:''}
+    <h5>Ingrédients</h5><ul>${r.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h5>Préparation</h5><ol>${r.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.note?`<p style="margin:8px 0 0;color:var(--muted)">💡 ${esc(r.note)}</p>`:''}</div>`}
 /* ---------- SEMAINE ---------- */
 function rSemaine(){
   const w=weekOf(selJ),days=weekDays(w),tj=todayJ();
   const d0=dateOf(days[0]),d1=dateOf(days[days.length-1]);
   const sd=dateOf(selJ);
-  setHead(`${selJ===tj?'Aujourd\'hui · ':''}Semaine ${w} · J${selJ} sur 60`,`${JOURS[(selJ-1)%7][0].toUpperCase()+JOURS[(selJ-1)%7].slice(1)} ${fdate(sd)}`);
-  let kc=0,pr=0,approx=false;
-  const cards=MK.map(([k,lab,ico])=>{const pm=planMeal(selJ,k);if(!pm)return'';const key=keyOf(selJ,k);const out=isOut(selJ,k);const m=effMeal(selJ,k);
-    kc+=m.kcal;pr+=m.p;if(out)approx=true;
+  setHead(`${selJ===tj&&realJ()>=1?'Aujourd\'hui · ':''}Phase ${phaseOf(selJ)} · Semaine ${w} · J${selJ}`,`${JOURS[(selJ-1)%7][0].toUpperCase()+JOURS[(selJ-1)%7].slice(1)} ${fdate(sd)}`);
+  let kc=0,pr=0,gl=0,lp=0,approx=false;const ph1=phaseOf(selJ)===1;
+  const C={};MK.forEach(([k,lab,ico])=>{const pm=planMeal(selJ,k);if(!pm)return;const key=keyOf(selJ,k);const out=isOut(selJ,k);const m=effMeal(selJ,k);
+    kc+=m.kcal;pr+=m.p;gl+=m.g||0;lp+=m.l||0;if(out)approx=true;
     const done=!!S.done[key],b=S.belly[key]||0;
     const title=m.repl?`${lab} <small>· ${esc(m.title)}</small>`:m.planB?`${lab} <small>· plan B maison</small>`:out?`${lab} <small>· sortie</small>`:lab;
     const desc=out?(esc(S.label&&S.label[key]||'Repas pris dehors')+' · retiré des courses'):esc(m.desc);
     const dots=[1,2,3].map(n=>`<button class="dot ${b>=n?'c'+b:''}" data-act="belly" data-k="${key}" data-n="${n}" aria-label="Ventre ${['','mal','moyen','bien'][n]}"></button>`).join('');
-    return `<article class="card meal ${out?'out':''}">
+    const card=`<article class="card meal ${out?'out':''}">
       <div class="mt"><span aria-hidden="true">${ico}</span><h3>${title}</h3>
       <button class="chk ${done?'on':''}" data-act="done" data-k="${key}" aria-pressed="${done}" aria-label="${done?'Repas fait':'Marquer comme fait'}">✓</button></div>
-      <p>${desc}</p>
-      <div class="mm"><span class="tag" style="background:${out?'var(--lav)':['#FB923C','#10B981','#EC4899','#7C3AED','#F59E0B'][MK.findIndex(x=>x[0]===k)]}">${out?'≈ ':''}${m.kcal} kcal · ${m.p} g</span>
+      <p>${ph1&&!out?'<span class="idea">idée de menu</span> ':''}${desc}</p>${out||m.g==null||ph1?'':`<div class="macro">P ${m.p} g · G ${m.g} g · L ${m.l} g${m.moved?' · chocolat déplacé ici (voir Guide)':''}</div>`}
+      <div class="mm">${ph1?'':`<span class="tag" style="background:${out?'var(--lav)':['#FB923C','#10B981','#EC4899','#7C3AED','#F59E0B'][MK.findIndex(x=>x[0]===k)]}">${out?'≈ ':''}${m.kcal} kcal</span>`}
+      ${varBtn(selJ,k,m,out)}
       <button class="sm ${out?'on':''}" data-act="out" data-k="${key}">${out?'Sortie ✓':'Sortie'}</button>
       ${out?'':`<button class="sm" data-act="repl" data-k="${key}">Remplacer</button>`}
-      <span class="belly" title="1 point : mal · 2 : moyen · 3 : bien">Ventre ${dots}</span></div></article>`}).join('');
+      <span class="belly" title="1 point : mal · 2 : moyen · 3 : bien">Ventre ${dots}</span></div></article>`;C[k]=card});
   const dayBtns=days.map(j=>{const ks=MK.filter(([k])=>planMeal(j,k)).map(([k])=>keyOf(j,k));const n=ks.filter(x=>S.done[x]||isOut(j,x.split('-')[1])).length;
     const d=dateOf(j);return `<button class="d ${j===selJ?'on':''} ${j===tj?'today':''} ${n===ks.length?'done':n?'part':''}" data-act="day" data-j="${j}">${JOURS[(j-1)%7].slice(0,3)}<b>${d.getDate()}</b><i></i></button>`}).join('');
   const issues=[];days.forEach(j=>MK.forEach(([k,lab])=>{const b=S.belly[keyOf(j,k)]||0;if(b===1||b===2){const m=effMeal(j,k);issues.push(`<li><span class="dot c${b}" style="display:inline-block;width:10px;height:10px;vertical-align:middle"></span> <b>${JOURS[(j-1)%7]} · ${lab}</b> (${b===1?'mal':'moyen'}) : ${esc(m.repl?m.title:isOut(j,k)?'sortie':m.desc.split(',')[0])}</li>`)}}));
   view.innerHTML=`
    ${wkBar(w)}
    <div class="days">${dayBtns}</div>
-   <div class="tot"><div class="card">Calories${approx?' (≈)':''}<b>${kc} kcal</b>cible 1 500–1 600<div class="track"><div class="fill" style="width:${Math.min(100,kc/16)}%;background:var(--peach)"></div></div></div>
+   ${ph1?`<div class="card ban p1card">🌱 <b>Phase 1 : pas de comptage.</b> Les menus sont des idées. Compose chaque assiette avec ½ légumes, ¼ protéines, ¼ glucides digestes et un filet d'huile. Mange assise, lentement, jusqu'à 80 % de satiété. On retire blé, lait de vache, sucre ajouté, fritures et ultra-transformés.</div>`:`<div class="tot"><div class="card">Calories${approx?' (≈)':''}<b>${kc} kcal</b>cible ${kcalTarget(selJ)-50} à ${kcalTarget(selJ)+50}<div class="track"><div class="fill" style="width:${Math.min(100,kc/(kcalTarget(selJ)+50)*100)}%;background:var(--peach)"></div></div></div>
    <div class="card">Protéines<b>${pr} g</b>cible 100–120 g<div class="track"><div class="fill" style="width:${Math.min(100,pr)}%;background:var(--pink)"></div></div></div></div>
-   ${cards}
+   <div class="mac2"><div class="card">Glucides <b>${gl} g</b> · cible 140–155</div><div class="card">Lipides <b>${lp} g</b> · cible 50–60</div></div>
+   ${phaseOf(selJ)===3&&S.pal?`<div class="card ban tip">🏛️ Palier ${S.pal} : vise ${kcalTarget(selJ)} kcal. Ajoute ≈ ${S.pal*100} kcal au plan, par exemple ${S.pal*40} g de riz cuit au déjeuner et ${S.pal*5} g d'huile d'olive.</div>`:''}`}
+   ${banners(selJ)}
+   ${jourTL(selJ,C)}
+   ${wkRep(w)}
    <div class="card vlist"><h4>Ventre cette semaine</h4><div class="empty" style="padding:0 0 6px">1 point rouge : mal · 2 orange : moyen · 3 verts : bien</div>${issues.length?`<ul style="margin:0;padding-left:4px;list-style:none">${issues.join('')}</ul>`:'<div class="empty" style="padding:0">Aucun repas noté mal ou moyen cette semaine.</div>'}</div>`;
 }
 
+/* ---------- GUIDE ---------- */
+function rGuide(){
+  setHead('Ton programme PRIMUS en un coup d\'œil','Mon guide');
+  const tj=todayJ();const ph=phaseOf(tj);const wk=weekOf(tj);const p1e=dateOf(P1W()*7),p2s=dateOf(P1W()*7+1),p2e=dateOf((P1W()+P2W())*7),p3s=dateOf((P1W()+P2W())*7+1),p3e=dateOf(ND());const fy=d=>fdate(d)+' '+d.getFullYear();
+  const sec=(ico,title,body,open)=>`<details class="card gsec" ${open?'open':''}><summary>${ico} ${title}</summary><div class="gb">${body}</div></details>`;
+  const swaps=[['Pain et farines de blé','Pain au levain de petit épeautre, épeautre, kamut ou seigle'],['Riz complet','Riz basmati, jasmin ou thaï'],['Laitages de vache','Chèvre et brebis au lait cru, kéfir de chèvre, yaourts soja ou coco'],['Pâtes de blé','Pâtes de lentilles corail, pois cassés ou pois chiches'],['Sucre, biscuits, chips du soir','Fruits entiers, 2 carrés de chocolat 85 %'],['Whey et poudres laitières','Protéines de l\'assiette, collagène'],['Fritures, huile de tournesol','Huile d\'olive, ghee pour cuire, colza à froid'],['Choux, brocoli, coriandre','Courgette, haricots verts, épinards, fenouil cuit, carottes, poireau'],['Sodas et édulcorants','Eau pétillante citron, kombucha peu sucré, tisanes']];
+  view.innerHTML=`
+   ${sec('📍','Où tu en es',`<p>${realJ()<1?`Démarrage le lundi 4 janvier 2027, dans ${1-realJ()} jours.`:`Semaine ${wk} · phase ${ph}.`} On passe à la phase suivante quand le cap est atteint, pas quand le calendrier le dit.</p>
+     <div class="tlx">
+      <div class="${ph===1?'on':''}"><b>🌱 Phase 1 · Apaiser l'intestin</b>4 janv. 2027 → ${fy(p1e)} (${P1W()} semaines). Cap : ventre plus calme, moins de reflux, énergie stable après midi.
+        <div class="step2"><button class="sm ${S.ext1?'on':''}" data-act="ext1">${S.ext1?'✓ Prolongée de 2 semaines':'Prolonger de 2 semaines'}</button></div></div>
+      <div class="${ph===2?'on':''}"><b>🔥 Phase 2 · Perdre du gras</b>${fy(p2s)} → ${fy(p2e)} (${P2W()} semaines). ≈ 1 550 kcal, 1 à 1,5 kg de moins par mois, soit ≈ ${Math.round(P2W()/4.33*1)} à ${Math.round(P2W()/4.33*1.5)} kg sur la phase.
+        <div class="step2"><button class="ib" data-act="ext2" data-d="-4" aria-label="Raccourcir">−</button><b>+${S.ext2||0} sem.</b><button class="ib" data-act="ext2" data-d="4" aria-label="Prolonger">+</button></div></div>
+      <div class="${ph===3?'on':''}"><b>🏛️ Phase 3 · Construire ton physique</b>${fy(p3s)} → ${fy(p3e)} (${P3W} semaines). Calories remontées de 100 kcal à la fois, renfo en levier principal.
+        <div class="step2"><button class="ib" data-act="pal" data-d="-1" aria-label="Palier précédent">−</button><b>Palier ${S.pal||0}</b><button class="ib" data-act="pal" data-d="1" aria-label="Palier suivant">+</button><span style="font-size:12px;color:var(--muted)">${1550+100*(S.pal||0)} kcal</span></div></div>
+     </div>
+     <p>Pour passer de ≈ 73 kg à 65 kg, compte 2 à 4 mois de plus en phase 2 (bouton +). Pesée à jeun 1 fois par semaine, tour de taille tous les 15 jours, photos 1 fois par mois. Bilan sanguin au printemps avec ta médecin : lipides, insuline, LBP, B12.</p>`,true)}
+   ${sec('🍽️','L\'assiette type',`<div class="plate"><div class="v">½ légumes variés (couleur et fibres)</div><div class="p">¼ protéines</div><div class="g">¼ glucides digestes</div></div><p>+ un filet de bons lipides : huile d'olive, avocat, noix, graines. Tu manges assise, sans écran, tu poses la fourchette entre les bouchées et tu t'arrêtes à 80 % de satiété.</p>`)}
+   ${sec('🎯','Tes repères',`<table class="gt">
+     <tr><td>Calories</td><td>1 500 à 1 600 kcal</td></tr><tr><td>Protéines</td><td>100 à 120 g (+ 9 g de collagène)</td></tr><tr><td>Glucides</td><td>140 à 155 g</td></tr><tr><td>Lipides</td><td>50 à 60 g</td></tr>
+     <tr><td>Fibres</td><td>≈ 30 g, pas plus (l'excès irrite l'intestin)</td></tr><tr><td>Eau</td><td>2 L + 2 à 3 tisanes (le café ne compte pas)</td></tr><tr><td>Fermenté</td><td>1 par jour minimum</td></tr>
+     <tr><td>Fruits</td><td>2 par jour, entiers, en journée</td></tr><tr><td>Poissons gras</td><td>2 à 3 fois par semaine</td></tr><tr><td>Bouillon d'os</td><td>3 à 4 bols par semaine</td></tr></table>
+     <p style="margin-top:8px">Viandes et poissons pesés crus, riz et féculents pesés cuits. Tu peux échanger un déjeuner contre un autre déjeuner du plan, un dîner contre un autre dîner, jamais un repas contre un grignotage.</p>`)}
+   ${sec('🔁','On évite → on remplace',swaps.map(x=>`<div class="sw"><span class="a">${x[0]}</span><span>→</span><span class="b">${x[1]}</span></div>`).join(''))}
+   ${sec('🫙','Fermentés et tisanes',`<p><b>Ton kéfir</b> (« I love kefir », 100 g) compte comme ton fermenté du jour. Il est ajouté ${S.kefPM?'à ta collation de 16 h 30':'à ton petit-déj'}.</p>
+     <div class="supr"><div class="tx"><b>Le prendre à 16 h 30 plutôt qu'au petit-déj</b><br>Le calcium du lait peut gêner l'absorption de la L-Thyroxine. Ton programme demande 4 h d'écart avec le calcium.</div><button class="tg ${S.kefPM?'on':''}" data-act="kefPM" aria-pressed="${!!S.kefPM}" aria-label="Kéfir à 16 h 30"></button></div>
+     <p style="margin-top:8px">C'est un kéfir de lait de vache : ton programme te conseille plutôt le kéfir de chèvre ou de brebis, ou le kéfir de fruits, à cause de ton intolérance aux protéines du lait de vache. À tester en semaine 4.</p><ul><li><b>Autres fermentés</b> : kombucha à moins de 5 g de sucre par 100 ml, pickles de concombre non pasteurisés, miso (jamais bouilli), kéfir ou yaourt de chèvre ou de brebis, fromages au lait cru.</li><li><b>Pas de kimchi ni de choucroute</b> : ce sont des choux.</li><li><b>Tisanes</b> : romarin ou pissenlit après les repas, ortie, gingembre pour la digestion, thé vert en journée. 2 à 3 tasses, sans sucre.</li></ul>`)}
+   ${sec('🥂','Règles resto (2 sorties par semaine)',`<ul><li>Une protéine visible dans l'assiette.</li><li>Des légumes.</li><li>Un féculent simple, non frit.</li><li>Une seule exception au choix : dessert partagé, verre de vin ou entrée, jamais les trois.</li><li>Zéro culpabilité : c'est prévu dans le plan.</li></ul>`)}
+   ${sec('💊','Mes compléments',`<p>Tu les prends tous le soir, au dîner. Coche ceux que tu prends : ils s'affichent au dîner dans « Ma journée ». Un nouveau complément à la fois, une semaine d'écart.</p>
+     ${Object.keys(SUPS).map(k=>`<div class="supr"><div class="tx"><b>${SUPS[k].i} ${SUPS[k].n}</b>${SUPS[k].warn?'<span class="warn">à valider</span>':''}<br>${SUPS[k].d}</div><button class="tg ${S.sup[k]?'on':''}" data-act="sup" data-k="${k}" aria-pressed="${!!S.sup[k]}" aria-label="${SUPS[k].n}"></button></div>`).join('')}
+     <p style="margin-top:8px"><b>Avec ta L-Thyroxine</b> : à jeun, 30 min avant le petit-déj et le café, toujours à la même heure. Compléments, calcium et fer : au moins 4 h après, d'où le dîner.</p>`)}
+   ${sec('📈','Comment on ajuste en fin de mois',`<ul><li>−2 à −4 kg sur le mois et ventre plus calme : on garde la même trame et on change quelques recettes.</li><li>Plus de 1,5 kg par semaine après la 2e semaine : +30 à 50 g de féculents cuits au déjeuner.</li><li>Rien ne bouge après 3 semaines bien suivies : vérifier sauces, picorage et boissons, puis −100 kcal, un cran à la fois.</li><li>Les ballonnements se jugent à la semaine, pas au jour.</li></ul>`)}
+   ${sec('🧺','Où faire tes courses',`<ul><li><b>Colruyt ou Delhaize</b> : la base.</li><li><b>Boulanger</b> : le pain au levain (il se congèle en tranches).</li><li><b>Magasin bio</b> (Färm, Bio-Planet) : fermentés, lait cru, vrac.</li><li><b>Marché du week-end</b> : légumes et poisson.</li><li>La qualité d'abord pour les œufs, les poissons, les fromages et les matières grasses. Bio en priorité pour les fruits mangés avec la peau.</li><li>Moins de 5 ingrédients sur l'étiquette : bon signe.</li></ul>`)}
+   ${sec('🩺','Mes ajustements pour toi',`<p>Ce que j'ai adapté dans l'app par rapport aux documents, à cause de ton reflux et de ton traitement :</p><ul>
+     <li><b>Chocolat du jeudi soir → à la collation de 16 h 30.</b> Le plan dit « rien après le dîner », et le chocolat est un de tes déclencheurs de reflux.</li>
+     <li><b>Tous tes compléments au dîner</b>, comme tu le fais déjà : plus de 4 h après la L-Thyroxine.</li>
+     <li><b>Ton kéfir de 100 g ajouté au petit-déj</b> (≈ +60 kcal, +3 g de protéines), ou à 16 h 30 si tu actives l'option.</li>
+     <li><b>1 fruit et 1 tisane par jour pour commencer</b> : tu en ajoutes avec « + » (le programme vise 2 fruits et 2 à 3 tisanes).</li>
+     <li><b>Phase 1 sans compteur</b> : les calories s'affichent à partir de la phase 2, comme le prévoit ton programme.</li>
+     <li><b>Kombucha plutôt l'après-midi</b> qu'au soir : il est gazeux et acide, et tu tousses allongée.</li>
+     <li><b>Oméga-3 en attente</b> : ton endocrinologue avait dit non. Demande-lui avant de commencer.</li>
+     <li><b>Yaourt soja au petit-déj</b> : le soja peut gêner un peu le Lévothyrox. Garde exactement le même horaire chaque jour.</li>
+     <li><b>Recettes de l'e-book</b> : sans choux, sans coriandre, sans lait de vache, et une note sur les recettes à éviter pendant une grossesse.</li></ul>`)}
+   <p class="sample">Ce guide reprend ton programme PRIMUS. Il ne remplace pas l'avis de ta médecin ou de ton endocrinologue.</p>`;
+}
 /* ---------- PLACARD ---------- */
 function rPlacard(){
   setHead('Ce que tu as déjà à la maison','Mon placard');
@@ -318,13 +578,14 @@ function rCourses(){
   const ck=S.checked['w'+w]||{};const ids=Object.keys(tot);const nd=ids.filter(i=>ck[i]).length;
   setHead(`Semaine ${w}${days.length?' · '+fdate(dateOf(days[0]))+' – '+fdate(dateOf(days[days.length-1])):''}`,'Ma liste de courses');
   const groups=Object.keys(AISLES).map(a=>{const its=ids.filter(i=>tot[i].aisle===a).sort((x,y)=>tot[x].label.localeCompare(tot[y].label));if(!its.length)return'';
-    return `<section class="card aisle"><h4><span class="pill" style="background:${AISLES[a][1]}"></span>${AISLES[a][0]}</h4>${its.map(i=>`<button class="it ${ck[i]?'done':''}" data-act="check" data-id="${esc(i)}"><span class="box"></span>${esc(tot[i].label)}<span class="q">${fq(tot[i])}</span></button>`).join('')}</section>`}).join('');
+    return `<section class="card aisle"><h4><span class="pill" style="background:${AISLES[a][1]}"></span>${AISLES[a][0]}${WHERE[a]?`<span class="where">${WHERE[a]}</span>`:''}</h4>${its.map(i=>`<button class="it ${ck[i]?'done':''}" data-act="check" data-id="${esc(i)}"><span class="box"></span>${esc(tot[i].label)}<span class="q">${fq(tot[i])}</span></button>`).join('')}</section>`}).join('');
   view.innerHTML=`
    ${wkBar(w)}
    ${w===weekOf(tj)?`<label class="opt"><input type="checkbox" id="fromToday" ${fromToday?'checked':''}> Seulement à partir d'aujourd'hui (${JOURS[(tj-1)%7]})</label>`:''}
    <div class="card bar2">🛒 Dans le panier <span>${nd} / ${ids.length}</span></div>
    ${skipped?`<div class="empty">${skipped} produit${skipped>1?'s':''} déjà au placard, retiré${skipped>1?'s':''} de la liste. Les sorties sont déduites aussi.</div>`:''}
    ${groups||'<div class="empty">Rien à acheter pour ces jours.</div>'}
+   <section class="card aisle"><h4><span class="pill" style="background:#0EA5E9"></span>Les incontournables PRIMUS<span class="where">magasin bio</span></h4>${INC.map(x=>`<button class="it ${ck['inc:'+x[0]]?'done':''}" data-act="check" data-id="inc:${x[0]}"><span class="box"></span><span>${x[1]}<br><small style="color:var(--muted);text-decoration:none">${x[2]}</small></span></button>`).join('')}</section>
    <div class="row" style="margin-top:6px"><input class="inp" id="extraIn" placeholder="Ajouter un article (ex. : éponges)"><button class="ib" data-act="extraAdd" aria-label="Ajouter">+</button></div>
    <button class="btn" data-act="copy">📋 Copier la liste</button>
    <button class="btn ghost" data-act="uncheck">Décocher tout</button>
@@ -333,15 +594,22 @@ function rCourses(){
 }
 
 /* ---------- RECETTES ---------- */
-let editing=null;
+let editing=null,recF='tout';
 function rRecettes(){
-  setHead('Tes plats à toi, à glisser dans le plan','Mes recettes');
+  setHead('L\'e-book PRIMUS adapté pour toi, et tes recettes','Recettes');
+  const F={tout:'Tout',sale:'Salé',sucre:'Sucré',base:'Essentiel'};
+  const prim=RECS.filter(r=>recF==='tout'||r.c===recF).map(r=>`<details class="card rp"><summary><b>${esc(r.n)}</b><small>${{sale:'Salé',sucre:'Sucré',base:'Essentiel'}[r.c]} · ${r.batch?'grande quantité':'pour 1 personne'}</small><div>${r.adapt?'<span class="badge" style="background:#10B981">adaptée pour toi</span>':''}${r.occ?'<span class="badge" style="background:#F59E0B">plaisir occasionnel</span>':''}</div></summary>
+    <div class="rb"><p style="margin:0;color:var(--muted)">${esc(r.b)}</p>${r.adapt?`<p style="margin:6px 0 0"><b>Adapté :</b> ${esc(r.adapt)}</p>`:''}
+    <h5>Ingrédients</h5><ul>${r.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h5>Préparation</h5><ol>${r.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.note?`<p style="margin:8px 0 0;color:var(--muted)">💡 ${esc(r.note)}</p>`:''}</div></details>`).join('');
+  const primHead=`<div class="sec">📗 Recettes PRIMUS</div><div class="flt">${Object.keys(F).map(k=>`<button class="ck ${recF===k?'on':''}" data-act="recF" data-k="${k}">${F[k]}</button>`).join('')}</div>${prim}
+   <div class="empty">Retirées pour toi : le kimchi (c'est un chou) et le miso maison (6 à 12 mois de fermentation : achète plutôt un miso non pasteurisé).</div>
+   <div class="sec">✍️ Mes recettes</div>`;
   const list=S.recipes.map(r=>`<article class="card rec"><h3>${esc(r.name)}</h3><p>${esc(r.ing.map(i=>i.name).join(', ')||'Pas d\'ingrédients')}</p>
     <div class="mm"><span class="tag" style="background:var(--lav)">${+r.kcal||0} kcal · ${+r.p||0} g</span><button class="sm" data-act="recEdit" data-id="${esc(r.id)}">Modifier</button><button class="sm" data-act="recDel" data-id="${esc(r.id)}">Supprimer</button></div></article>`).join('');
   const r=editing||{name:'',kcal:'',p:'',ing:[{name:'',qty:'',unit:'g',aisle:'legume'}]};
   const aisleOpts=a=>Object.keys(AISLES).map(k=>`<option value="${k}" ${k===a?'selected':''}>${AISLES[k][0]}</option>`).join('');
   const unitOpts=u=>['g','ml','pc',''].map(k=>`<option value="${k}" ${k===u?'selected':''}>${k||'—'}</option>`).join('');
-  view.innerHTML=`${list||'<div class="empty">Aucune recette pour l\'instant. Crée ta première ci-dessous, puis utilise « Remplacer » sur un repas de la semaine.</div>'}
+  view.innerHTML=primHead+`${list||'<div class="empty">Aucune recette pour l\'instant. Crée ta première ci-dessous, puis utilise « Remplacer » sur un repas de la semaine.</div>'}
    <form class="card form" id="recForm"><b>${editing&&editing.id?'Modifier la recette':'Nouvelle recette'}</b>
     <label for="rn">Nom</label><input class="inp" id="rn" required value="${esc(r.name)}" placeholder="Pâtes au saumon fumé">
     <div class="row"><div style="flex:1"><label for="rk">Calories</label><input class="inp" id="rk" type="number" inputmode="numeric" value="${esc(r.kcal)}"></div>
@@ -373,12 +641,21 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-act],[data-tab]');if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;editing=null;render();window.scrollTo(0,0);return}
   const a=t.dataset.act,k=t.dataset.k;
-  if(a==='day'){selJ=+t.dataset.j}
+  if(a==='day'){selJ=+t.dataset.j;jourOpen=null}
   else if(a==='wkGo'){const w=+t.dataset.w;const tj=todayJ();selJ=weekOf(tj)===w?tj:(w-1)*7+1}
-  else if(a==='wk'){const w=Math.min(9,Math.max(1,weekOf(selJ)+(+t.dataset.d)));const tj=todayJ();selJ=weekOf(tj)===w?tj:(w-1)*7+1}
+  else if(a==='wk'){const w=Math.min(NW(),Math.max(1,weekOf(selJ)+(+t.dataset.d)));const tj=todayJ();selJ=weekOf(tj)===w?tj:(w-1)*7+1}
   else if(a==='done'){S.done[k]=!S.done[k];save()}
   else if(a==='out'){const[j,mk]=k.split('-');S.out[k]=!isOut(+j,mk);if(!S.out[k]&&S.label)delete S.label[k];save()}
   else if(a==='belly'){const n=+t.dataset.n;S.belly[k]=(S.belly[k]===n)?n-1:n;save()}
+  else if(a==='dx'){const d=S.day[selJ]=S.day[selJ]||{};d[t.dataset.f]=!d[t.dataset.f];save()}
+  else if(a==='addn'){const d=S.day[selJ]=S.day[selJ]||{};d[t.dataset.f]=Math.min(4,(d[t.dataset.f]||1)+1);save()}
+  else if(a==='kefPM'){S.kefPM=!S.kefPM;save()}
+  else if(a==='sup'){S.sup[k]=!S.sup[k];save()}
+  else if(a==='recF'){recF=k}
+  else if(a==='recShow'){const r=RECS[+t.dataset.i];sb.innerHTML=`<h3>${esc(r.n)}</h3><div class="sample">Variante PRIMUS · même famille de repas, à échanger quand tu veux</div>${recHTML(r)}<button class="btn ghost" data-act="close">Fermer</button>`;sheet.classList.add('open');return}
+  else if(a==='ext1'){S.ext1=S.ext1?0:2;save()}
+  else if(a==='ext2'){S.ext2=Math.max(0,Math.min(16,(S.ext2||0)+(+t.dataset.d)));save()}
+  else if(a==='pal'){S.pal=Math.max(0,Math.min(5,(S.pal||0)+(+t.dataset.d)));save()}
   else if(a==='repl'){openRepl(k);return}
   else if(a==='replSet'){const id=t.dataset.id;if(id)S.repl[k]=id;else delete S.repl[k];sheet.classList.remove('open');save()}
   else if(a==='close'){sheet.classList.remove('open');return}
@@ -404,9 +681,9 @@ function readFormAll(){const rows=[...document.querySelectorAll('#ingRows .ingr'
 let tx=null,ty=null;
 document.addEventListener('touchstart',e=>{if(!e.target.closest('.days')){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const w=Math.min(9,Math.max(1,weekOf(selJ)+(dx<0?1:-1)));if(w!==weekOf(selJ)){const tj=todayJ();selJ=weekOf(tj)===w?tj:(w-1)*7+1;render()}}},{passive:true});
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const w=Math.min(NW(),Math.max(1,weekOf(selJ)+(dx<0?1:-1)));if(w!==weekOf(selJ)){const tj=todayJ();selJ=weekOf(tj)===w?tj:(w-1)*7+1;render()}}},{passive:true});
 function render(){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  ({semaine:rSemaine,placard:rPlacard,courses:rCourses,recettes:rRecettes})[tab]();centerWk()}
+  ({semaine:rSemaine,placard:rPlacard,courses:rCourses,recettes:rRecettes,guide:rGuide})[tab]();centerWk()}
 render();
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
